@@ -24,16 +24,39 @@ Gives Claude Code complete knowledge of the [BaoStock](https://www.baostock.com)
 
 ## Installation
 
+### Method 1: Claude Code Plugin (Recommended)
+
+```bash
+# Add as marketplace
+/plugin marketplace add atompilot/baostock-skill
+
+# Install the plugin
+/plugin install baostock@baostock-skill
+```
+
+### Method 2: Manual Skill Install
+
 ```bash
 # Clone and symlink
 git clone https://github.com/atompilot/baostock-skill.git ~/.claude/skills/baostock-skill
 
 # Or copy the skill file directly
 mkdir -p ~/.claude/skills/baostock
-cp skills/baostock/SKILL.md ~/.claude/skills/baostock/SKILL.md
+curl -o ~/.claude/skills/baostock/SKILL.md \
+  https://raw.githubusercontent.com/atompilot/baostock-skill/master/skills/baostock/SKILL.md
 ```
 
-Restart Claude Code to activate.
+### Method 3: OpenClaw / Playbooks
+
+```bash
+# Install via playbooks registry
+npx playbooks add skill atompilot/baostock-skill --skill baostock
+
+# Or install via clawhub
+npx clawhub install baostock
+```
+
+Restart Claude Code / OpenClaw to activate.
 
 ## Usage
 
@@ -57,18 +80,37 @@ Once installed, Claude Code automatically uses this skill when working with BaoS
 
 ```
 baostock-skill/
+├── .claude-plugin/
+│   ├── marketplace.json       # Plugin marketplace registration
+│   └── plugin.json            # Plugin metadata
+├── plugins/
+│   └── baostock/
+│       └── skills/
+│           └── baostock/
+│               └── SKILL.md   # Skill file (plugin path)
 ├── skills/
 │   └── baostock/
-│       └── SKILL.md          # The skill file Claude Code reads
-├── README.md                  # This file
-├── README.zh-CN.md            # Chinese README
-└── LICENSE                    # MIT
+│       └── SKILL.md           # Skill file (manual install path)
+├── playbook.md                # OpenClaw playbook entry
+├── README.md
+├── README.zh-CN.md
+└── LICENSE
 ```
+
+## Compatibility
+
+| Platform | Supported | Install Method |
+|----------|-----------|----------------|
+| Claude Code | Yes | Plugin or manual skill |
+| OpenClaw | Yes | Playbook |
+| Claude Code (Codex mode) | Yes | Plugin |
+| Any MCP-compatible agent | Yes | Read SKILL.md as context |
 
 ## Related
 
 - [BaoStock Official](https://www.baostock.com) — The data platform
 - [baostock on PyPI](https://pypi.org/project/baostock/) — `pip install baostock`
+- [atompilot/claude-code-plugins](https://github.com/atompilot/claude-code-plugins) — More Claude Code plugins
 
 ## License
 

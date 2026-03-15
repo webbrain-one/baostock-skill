@@ -1,0 +1,21 @@
+{
+  "name": "baostock-skill",
+  "owner": {
+    "name": "Atompilot",
+    "url": "https://github.com/atompilot"
+  },
+  "metadata": {
+    "description": "Claude Code skill for BaoStock — free A-share market data API with 23 endpoints, 9 documented pitfalls, and pandas 2.0+ compatibility fixes",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "baostock",
+      "description": "BaoStock A-share securities data API reference — 23 endpoints covering K-line, financials, macro, dividends, and industry classification with 9 documented pitfalls",
+      "source": "./plugins/baostock",
+      "skills": [
+        "./skills/baostock"
+      ]
+    }
+  ]
+}

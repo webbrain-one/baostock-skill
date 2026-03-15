@@ -24,16 +24,39 @@
 
 ## 安装
 
-```bash
-# 克隆并软链接
-git clone https://github.com/atompilot/baostock-skill.git ~/.claude/skills/baostock-skill
+### 方式一：Claude Code Plugin（推荐）
 
-# 或直接复制 skill 文件
-mkdir -p ~/.claude/skills/baostock
-cp skills/baostock/SKILL.md ~/.claude/skills/baostock/SKILL.md
+```bash
+# 添加 marketplace
+/plugin marketplace add atompilot/baostock-skill
+
+# 安装插件
+/plugin install baostock@baostock-skill
 ```
 
-重启 Claude Code 即可生效。
+### 方式二：手动安装 Skill
+
+```bash
+# 克隆仓库
+git clone https://github.com/atompilot/baostock-skill.git ~/.claude/skills/baostock-skill
+
+# 或直接下载 skill 文件
+mkdir -p ~/.claude/skills/baostock
+curl -o ~/.claude/skills/baostock/SKILL.md \
+  https://raw.githubusercontent.com/atompilot/baostock-skill/master/skills/baostock/SKILL.md
+```
+
+### 方式三：OpenClaw / Playbooks
+
+```bash
+# 通过 playbooks 注册表安装
+npx playbooks add skill atompilot/baostock-skill --skill baostock
+
+# 或通过 clawhub 安装
+npx clawhub install baostock
+```
+
+重启 Claude Code / OpenClaw 即可生效。
 
 ## 使用
 
@@ -57,18 +80,37 @@ cp skills/baostock/SKILL.md ~/.claude/skills/baostock/SKILL.md
 
 ```
 baostock-skill/
+├── .claude-plugin/
+│   ├── marketplace.json       # Plugin marketplace 注册
+│   └── plugin.json            # Plugin 元数据
+├── plugins/
+│   └── baostock/
+│       └── skills/
+│           └── baostock/
+│               └── SKILL.md   # Skill 文件（plugin 路径）
 ├── skills/
 │   └── baostock/
-│       └── SKILL.md          # Claude Code 读取的技能文件
+│       └── SKILL.md           # Skill 文件（手动安装路径）
+├── playbook.md                # OpenClaw playbook 入口
 ├── README.md                  # 英文 README
 ├── README.zh-CN.md            # 本文件
 └── LICENSE                    # MIT
 ```
 
+## 兼容性
+
+| 平台 | 支持 | 安装方式 |
+|------|------|---------|
+| Claude Code | 是 | Plugin 或手动 skill |
+| OpenClaw | 是 | Playbook |
+| Claude Code (Codex 模式) | 是 | Plugin |
+| 任何 MCP 兼容 Agent | 是 | 将 SKILL.md 作为上下文读取 |
+
 ## 相关链接
 
 - [BaoStock 官网](https://www.baostock.com) — 数据平台
 - [baostock on PyPI](https://pypi.org/project/baostock/) — `pip install baostock`
+- [atompilot/claude-code-plugins](https://github.com/atompilot/claude-code-plugins) — 更多 Claude Code 插件
 
 ## 许可证
 

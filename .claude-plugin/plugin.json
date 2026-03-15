@@ -1,0 +1,12 @@
+{
+  "name": "baostock",
+  "description": "BaoStock A-share securities data API reference — 23 endpoints covering K-line, financials, macro, dividends, and industry classification with 9 documented pitfalls",
+  "version": "1.0.0",
+  "author": {
+    "name": "Atompilot",
+    "url": "https://github.com/atompilot"
+  },
+  "source": "./plugins/baostock",
+  "category": "data",
+  "homepage": "https://github.com/atompilot/baostock-skill"
+}
